@@ -105,10 +105,10 @@
     </div>
     {% if customer == null %}
       <a
-        href="{{ routes.account_login_url }}"
+        href="{{ routes.storefront_login_url | default: routes.account_login_url }}"
         class="tw-bg-brand-secondary tw-w-full tw-cursor-pointer tw-pointer-events-auto md:tw-text-12 tw-text-10 tw-uppercase tw-text-black tw-rounded-[4px] tw-flex tw-justify-center tw-leading-none tw-px-4 tw-transition-button duration-200 ease-in-out tw-font-semibold tw-font-montserrat hover:tw-scale-[105%] tw-whitespace-nowrap tw-items-center tw-py-2 tw-no-underline"
       >
-        Sign in to shop
+        Sign in to Purchase
       </a>
     {% elsif stock_state == 'out_of_stock' %}
       <button

@@ -124,10 +124,10 @@
 
     {% if customer == null %}
       <a
-        href="{{ routes.account_login_url }}"
+        href="{{ routes.storefront_login_url | default: routes.account_login_url }}"
         class="tw-bg-brand-secondary tw-w-full tw-cursor-pointer tw-text-12 tw-text-offblack tw-rounded-[4px] tw-flex tw-justify-center tw-leading-none tw-py-2 tw-px-3 tw-transition-all duration-200 ease-in-out tw-font-semibold tw-font-montserrat hover:tw-brightness-95 tw-whitespace-nowrap tw-items-center tw-uppercase tw-no-underline"
       >
-        Sign in to shop
+        Sign in to Purchase
       </a>
     {% elsif show_button_type != 'none' %}
       {% if show_button_type == 'quick-add' and stock_state == 'out_of_stock' %}

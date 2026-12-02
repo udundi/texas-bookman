@@ -1,4 +1,4 @@
-﻿{% comment %}
+{% comment %}
   This section is used in the cart template to render /cart page with an
   overview of the items in customer's cart.
 
@@ -253,10 +253,10 @@
             Please sign in to your account to complete checkout.
           </p>
           <a
-            href="{{ routes.account_login_url }}"
+            href="{{ routes.storefront_login_url | default: routes.account_login_url }}"
             class="tw-flex tw-gap-2 tw-rounded-[4px] tw-items-center tw-justify-center tw-bg-brand-secondary tw-py-3 tw-px-6 tw-text-offblack tw-font-semibold tw-uppercase tw-text-16 tw-w-full tw-text-center tw-transition-all duration-200 hover:tw-brightness-95 tw-no-underline"
           >
-            Sign in to shop
+            Sign in to Purchase
           </a>
         </div>
       {% endif %}
@@ -325,7 +325,7 @@
         return textarea.value;
       },
       caseLabel(item) {
-        return this.caseSavingLabel(this.caseInfo[item.variant_id], item.original_price, this.formatMoney);
+        return this.caseSavingLabel(this.caseInfo[item.variant_id], item.original_price, this.formatMoney, item.quantity);
       },
       isOutOfStock(item) {
         if (this.variantAvailable[item.variant_id] === false) return true;

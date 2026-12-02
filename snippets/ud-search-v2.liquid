@@ -24,22 +24,25 @@
                     <!-- Product Card -->
                     <a :href="product.url">
                       <div class="tw-w-full tw-aspect-3/4 tw-border tw-rounded-[4px]">
+                        {%- comment -%}
+                          Whole cover (no cropping). No image, or one that fails to load, shows the
+                          theme's no-image placeholder instead of a broken-image icon.
+                        {%- endcomment -%}
                         <img
                           v-if="product.image"
                           :src="product.image"
                           loading="lazy"
+                          :alt="product.title"
                           class="tw-size-full tw-object-contain tw-rounded-[4px]"
-                          v-if="product.image"
+                          onerror="this.onerror=null;this.src='{{ settings.placeholder_image | image_url: width: 400 }}';"
                         >
                         <img
+                          v-else
                           src="{{ settings.placeholder_image | image_url: width: 400 }}"
                           loading="lazy"
+                          alt=""
                           class="tw-size-full tw-object-contain tw-rounded-[4px]"
-                          v-else
                         >
-                        <template v-else>
-                          {% render 'placeholder-image', width: 400, class: 'tw-size-full tw-object-contain tw-rounded-[4px]' %}
-                        </template>
                       </div>
                     </a>
                     <!-- Title -->

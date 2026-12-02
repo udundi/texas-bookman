@@ -44,7 +44,7 @@
   <div class="tw-w-full tw-bg-brand-secondary tw-h-10 tw-flex tw-justify-center tw-items-center">
     <div>
       You’re Not Logged In |
-      <a class="tw-font-semibold tw-py-4 tw-underline" href="{{ routes.account_login_url }}">Sign In to Shop</a>
+      <a class="tw-font-semibold tw-py-4 tw-underline" href="{{ routes.storefront_login_url | default: routes.account_login_url }}">Sign In to Shop</a>
     </div>
   </div>
 {% endunless %}
@@ -106,7 +106,7 @@
           <a
             class="tw-my-auto tw-w-6"
             aria-label="Log In"
-            href="{{ routes.account_login_url }}"
+            href="{{ routes.storefront_login_url | default: routes.account_login_url }}"
           >
             {% render 'icon-account' %}
           </a>
