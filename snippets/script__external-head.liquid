@@ -70,13 +70,15 @@
 
   // Pack size and saving for a Case cart line, from snippets/case-pack-info.liquid facts
   // ({size, single_price}) and the price charged per case, e.g. "Case of 10 · You save $9.99 (5%)".
-  window.caseSavingLabel = function (info, casePrice, formatMoney) {
+  // Pass the line's quantity (cases) to show the saving for the whole line: 2 cases save twice as much.
+  window.caseSavingLabel = function (info, casePrice, formatMoney, quantity) {
     if (!info || !(info.size > 1)) return '';
+    var cases = Math.max(parseInt(quantity, 10) || 1, 1);
     var label = 'Case of ' + info.size;
     var singlesPrice = info.single_price * info.size;
     var saving = singlesPrice - casePrice;
     if (saving > 0 && singlesPrice > 0) {
-      label += ' \u00b7 You save ' + formatMoney(saving) + ' (' + Math.round((saving * 100) / singlesPrice) + '%)';
+      label += ' \u00b7 You save ' + formatMoney(saving * cases) + ' (' + Math.round((saving * 100) / singlesPrice) + '%)';
     }
     return label;
   };

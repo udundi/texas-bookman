@@ -44,7 +44,7 @@
   <div class="tw-w-full tw-bg-brand-secondary tw-h-10 tw-flex tw-justify-center tw-items-center">
     <div>
       You’re Not Logged In |
-      <a class="tw-font-semibold tw-py-4 tw-underline" href="{{ routes.account_login_url }}">Sign In to Shop</a>
+      <a class="tw-font-semibold tw-py-4 tw-underline" href="{{ routes.storefront_login_url | default: routes.account_login_url }}">Sign In to Shop</a>
     </div>
   </div>
 {% endunless %}
@@ -74,17 +74,17 @@
       </button>
     </div>
     <!-- Logo -->
-    <div class="logo tw-flex tw-gap-4 md:tw-py-2">
+    <div class="logo tw-flex tw-gap-4 md:tw-py-1">
       <a
         href="/"
         aria-label="Home"
-        class="tw-h-16 md:tw-w-24 tw-w-full tw-max-w-40"
+        class="tw-h-16 md:tw-h-20 lg:tw-h-24 md:tw-w-36 lg:tw-w-44 tw-w-full tw-max-w-40 md:tw-max-w-none tw-flex tw-items-center"
       >
         {% if section.settings.site_logo != blank %}
           {{
             section.settings.site_logo
-            | image_url: width: 400
-            | image_tag: alt: 'Site Logo', class: 'md:tw-block tw-hidden tw-h-16 tw-w-full tw-object-contain'
+            | image_url: width: 600
+            | image_tag: alt: 'Site Logo', class: 'md:tw-block tw-hidden tw-h-full tw-w-full tw-object-contain'
           }}
           {{
             section.settings.mobile_site_logo
@@ -106,7 +106,7 @@
           <a
             class="tw-my-auto tw-w-6"
             aria-label="Log In"
-            href="{{ routes.account_login_url }}"
+            href="{{ routes.storefront_login_url | default: routes.account_login_url }}"
           >
             {% render 'icon-account' %}
           </a>

@@ -88,6 +88,7 @@
                 "price": {{ rel_product.price | json }},
                 "compare_at_price": {{ rel_product.compare_at_price | json }},
                 "greeting_card": {% if rel_product.type == 'Greeting Card' %}true{% else %}false{% endif %},
+                "on_sale": {% if rel_product.tags contains 'SALE' or rel_product.tags contains 'Sale' or rel_product.tags contains 'sale' %}true{% else %}false{% endif %},
                 "isbn": {{ rel_product.metafields.facts.isbn | default: rel_product.metafields.custom.isbn | append: '' | json }},
                 {%- liquid
                   # Quick add buys the Single; when it's sold out the first available variant is the
@@ -234,7 +235,7 @@
             '</div>';
         } else {
           actionHtml =
-            '<a href="{{ routes.account_login_url }}" class="tw-bg-brand-secondary tw-w-full tw-cursor-pointer tw-pointer-events-auto md:tw-text-12 tw-text-10 tw-uppercase tw-text-black tw-rounded-[4px] tw-flex tw-justify-center tw-leading-none tw-px-4 tw-transition-button duration-200 ease-in-out tw-font-semibold tw-font-montserrat hover:tw-scale-[105%] tw-whitespace-nowrap tw-items-center tw-py-2 tw-no-underline">SIGN IN TO SHOP</a>';
+            '<a href="{{ routes.storefront_login_url | default: routes.account_login_url }}" class="tw-bg-brand-secondary tw-w-full tw-cursor-pointer tw-pointer-events-auto md:tw-text-12 tw-text-10 tw-uppercase tw-text-black tw-rounded-[4px] tw-flex tw-justify-center tw-leading-none tw-px-4 tw-transition-button duration-200 ease-in-out tw-font-semibold tw-font-montserrat hover:tw-scale-[105%] tw-whitespace-nowrap tw-items-center tw-py-2 tw-no-underline">SIGN IN TO PURCHASE</a>';
         }
 
         var card = document.createElement('div');
@@ -244,6 +245,7 @@
           '<a href="' + escapeHtml(product.url) + '">' +
           '<div class="tw-aspect-3/4 tw-w-full tw-relative tw-mb-2">' +
           '<img src="' + escapeHtml(image || placeholderImage) + '" loading="lazy" alt="' + escapeHtml(image ? product.title : '') + '" class="tw-w-full tw-object-contain tw-aspect-3/4">' +
+          (product.on_sale ? '<div class="tw-absolute tw-top-2 tw-left-2 tw-text-10 tw-px-2.5 tw-py-1 tw-bg-brand-sale tw-rounded-[4px] tw-text-white tw-font-semibold tw-uppercase tw-leading-none">SALE</div>' : '') +
           '</div>' +
           '</a>' +
           '<a href="' + escapeHtml(product.url) + '">' +
