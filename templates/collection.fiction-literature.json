@@ -1,336 +1,17 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "ud-sortable-collection",
       "blocks": {
-        "collection_filter_box_v2_nz8K4p": {
-          "type": "_collection-filter-box-v2",
-          "name": "Collection Filter Box",
-          "disabled": true,
-          "settings": {
-            "collapsible": true,
-            "collapsed": true,
-            "title": "Publisher",
-            "nested": false
-          },
-          "blocks": {
-            "collection_filter_hjf7pc": {
-              "type": "_collection-filter",
-              "name": "Collection Filter",
-              "settings": {
-                "tag": "Arcturus Publishing|Arcturus Publishging",
-                "title": "Arcturus",
-                "filter_type": "filter.p.m.custom.publisher=",
-                "children_collapsed": false
-              },
-              "blocks": {},
-              "disabled": false
-            },
-            "collection_filter_njxfRV": {
-              "type": "_collection-filter",
-              "name": "Collection Filter",
-              "settings": {
-                "tag": "Flame Tree Publishing|Flame Tree Gift|Flame Tree Collectibles|Flame Tree 451|Flame Tree Illustrated|Flame Tree Music|Flame Tree Collections|Flame Tree Collectable Cl",
-                "title": "Flame Tree",
-                "filter_type": "filter.p.m.custom.publisher=",
-                "children_collapsed": false
-              },
-              "blocks": {},
-              "disabled": false
-            },
-            "collection_filter_7z4XAQ": {
-              "type": "_collection-filter",
-              "name": "Collection Filter",
-              "settings": {
-                "tag": "Yale University Press|Yale Univ Pr",
-                "title": "Yale University Press",
-                "filter_type": "filter.p.m.custom.publisher=",
-                "children_collapsed": false
-              },
-              "blocks": {},
-              "disabled": false
-            }
-          },
-          "block_order": [
-            "collection_filter_hjf7pc",
-            "collection_filter_njxfRV",
-            "collection_filter_7z4XAQ"
-          ]
-        },
-        "collection_filter_box_v2_8paAqE": {
-          "type": "_collection-filter-box-v2",
-          "name": "Collection Filter Box",
-          "settings": {
-            "collapsible": true,
-            "collapsed": true,
-            "title": "Audience",
-            "nested": false
-          },
-          "blocks": {
-            "collection_filter_AAkJkg": {
-              "type": "_collection-filter",
-              "name": "Collection Filter",
-              "settings": {
-                "tag": "Children's",
-                "title": "Children’s",
-                "filter_type": "filter.p.m.custom.category=",
-                "children_collapsed": false
-              },
-              "blocks": {}
-            },
-            "collection_filter_mUeTTH": {
-              "type": "_collection-filter",
-              "name": "Collection Filter",
-              "settings": {
-                "tag": "Teen & Young Adult",
-                "title": "Teen & Young Adult",
-                "filter_type": "filter.p.m.custom.category=",
-                "children_collapsed": false
-              },
-              "blocks": {}
-            },
-            "collection_filter_fyjCdz": {
-              "type": "_collection-filter",
-              "name": "Collection Filter",
-              "settings": {
-                "tag": "Adult",
-                "title": "Adult",
-                "filter_type": "filter.p.m.custom.category=",
-                "children_collapsed": false
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "collection_filter_AAkJkg",
-            "collection_filter_mUeTTH",
-            "collection_filter_fyjCdz"
-          ]
-        },
-        "collection_filter_box_v2_YdNKP9": {
-          "type": "_collection-filter-box-v2",
-          "name": "Collection Filter Box",
-          "settings": {
-            "collapsible": true,
-            "collapsed": true,
-            "title": "Genre",
-            "nested": false
-          },
-          "blocks": {
-            "collection_filter_JFYMRU": {
-              "type": "_collection-filter",
-              "name": "Collection Filter",
-              "settings": {
-                "tag": "Classic & General Fiction",
-                "title": "Classic & General Fiction",
-                "filter_type": "filter.p.m.custom.category=",
-                "children_collapsed": false
-              },
-              "blocks": {}
-            },
-            "collection_filter_thyNyh": {
-              "type": "_collection-filter",
-              "name": "Collection Filter",
-              "settings": {
-                "tag": "Romance & Erotica",
-                "title": "Romance & Erotica",
-                "filter_type": "filter.p.m.custom.category=",
-                "children_collapsed": false
-              },
-              "blocks": {}
-            },
-            "collection_filter_TiK9AY": {
-              "type": "_collection-filter",
-              "name": "Collection Filter",
-              "settings": {
-                "tag": "Mystery",
-                "title": "Mystery & Thriller",
-                "filter_type": "filter.p.m.custom.category=",
-                "children_collapsed": false
-              },
-              "blocks": {}
-            },
-            "collection_filter_LN4FwC": {
-              "type": "_collection-filter",
-              "name": "Collection Filter",
-              "settings": {
-                "tag": "Science Fiction, Fantasy & Horror",
-                "title": "Science Fiction, Fantasy & Horror",
-                "filter_type": "filter.p.m.custom.category=",
-                "children_collapsed": false
-              },
-              "blocks": {}
-            },
-            "collection_filter_aHt6Xd": {
-              "type": "_collection-filter",
-              "name": "Collection Filter",
-              "settings": {
-                "tag": "Drama & Poetry",
-                "title": "Drama & Poetry",
-                "filter_type": "filter.p.m.custom.category=",
-                "children_collapsed": false
-              },
-              "blocks": {}
-            },
-            "collection_filter_68xEyN": {
-              "type": "_collection-filter",
-              "name": "Collection Filter",
-              "settings": {
-                "tag": "Essays & Literary Criticism",
-                "title": "Literary Criticism",
-                "filter_type": "filter.p.m.custom.category=",
-                "children_collapsed": false
-              },
-              "blocks": {}
-            },
-            "collection_filter_XA8bkj": {
-              "type": "_collection-filter",
-              "name": "Collection Filter",
-              "disabled": true,
-              "settings": {
-                "tag": "Historical Fiction",
-                "title": "Historical Fiction",
-                "filter_type": "filter.p.m.custom.category=",
-                "children_collapsed": false
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "collection_filter_JFYMRU",
-            "collection_filter_thyNyh",
-            "collection_filter_TiK9AY",
-            "collection_filter_LN4FwC",
-            "collection_filter_aHt6Xd",
-            "collection_filter_68xEyN",
-            "collection_filter_XA8bkj"
-          ]
-        },
-        "collection_filter_box_v2_YMiUtx": {
-          "type": "_collection-filter-box-v2",
-          "name": "Collection Filter Box",
-          "settings": {
-            "collapsible": true,
-            "collapsed": true,
-            "title": "Subject",
-            "nested": false
-          },
-          "blocks": {
-            "collection_filter_box_v2_TxDrRb": {
-              "type": "_collection-filter-box-v2",
-              "name": "Collection Filter Box",
-              "settings": {
-                "collapsible": true,
-                "collapsed": true,
-                "title": "Art",
-                "nested": true
-              },
-              "blocks": {
-                "collection_filter_UFWjJU": {
-                  "type": "_collection-filter",
-                  "name": "Collection Filter",
-                  "settings": {
-                    "tag": "Architecture",
-                    "title": "Architecture",
-                    "filter_type": "filter.p.m.custom.category=",
-                    "children_collapsed": false
-                  },
-                  "blocks": {}
-                },
-                "collection_filter_aqgJHH": {
-                  "type": "_collection-filter",
-                  "name": "Collection Filter",
-                  "settings": {
-                    "tag": "Artists",
-                    "title": "Artists",
-                    "filter_type": "filter.p.m.custom.category=",
-                    "children_collapsed": false
-                  },
-                  "blocks": {}
-                },
-                "collection_filter_TgqmAR": {
-                  "type": "_collection-filter",
-                  "name": "Collection Filter",
-                  "settings": {
-                    "tag": "History and Criticism",
-                    "title": "History/Criticism",
-                    "filter_type": "filter.p.m.custom.category=",
-                    "children_collapsed": false
-                  },
-                  "blocks": {}
-                },
-                "collection_filter_UEFPyV": {
-                  "type": "_collection-filter",
-                  "name": "Collection Filter",
-                  "settings": {
-                    "tag": "Art Instruction",
-                    "title": "Instruction",
-                    "filter_type": "filter.p.m.custom.category=",
-                    "children_collapsed": false
-                  },
-                  "blocks": {}
-                },
-                "collection_filter_NpYxTz": {
-                  "type": "_collection-filter",
-                  "name": "Collection Filter",
-                  "settings": {
-                    "tag": "Fashion",
-                    "title": "Fashion",
-                    "filter_type": "filter.p.m.custom.category=",
-                    "children_collapsed": false
-                  },
-                  "blocks": {}
-                },
-                "collection_filter_HhCK8j": {
-                  "type": "_collection-filter",
-                  "name": "Collection Filter",
-                  "settings": {
-                    "tag": "Photography",
-                    "title": "Photography",
-                    "filter_type": "filter.p.m.custom.category=",
-                    "children_collapsed": false
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "collection_filter_UFWjJU",
-                "collection_filter_aqgJHH",
-                "collection_filter_TgqmAR",
-                "collection_filter_UEFPyV",
-                "collection_filter_NpYxTz",
-                "collection_filter_HhCK8j"
-              ]
-            },
-            "collection_filter_Q6P6Kp": {
-              "type": "_collection-filter",
-              "name": "Collection Filter",
-              "settings": {
-                "tag": "Essays & Literary Criticism",
-                "title": "Literary Criticism",
-                "filter_type": "filter.p.m.custom.category=",
-                "children_collapsed": false
-              },
-              "blocks": {}
-            },
-            "collection_filter_CFqdge": {
-              "type": "_collection-filter",
-              "name": "Collection Filter",
-              "settings": {
-                "tag": "Historical Fiction",
-                "title": "Historical Fiction",
-                "filter_type": "filter.p.m.custom.category=",
-                "children_collapsed": false
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "collection_filter_box_v2_TxDrRb",
-            "collection_filter_Q6P6Kp",
-            "collection_filter_CFqdge"
-          ]
-        },
         "collection_filter_box_v2_sd_price": {
           "type": "_collection-filter-box-v2",
           "name": "Collection Filter Box",
@@ -346,6 +27,8 @@
               "name": "Storefront Filter",
               "settings": {
                 "param_name": "filter.v.price",
+                "value_groups": "",
+                "groups_collapsed": true,
                 "visible_count": 8
               },
               "blocks": {}
@@ -370,6 +53,8 @@
               "name": "Storefront Filter",
               "settings": {
                 "param_name": "filter.p.m.custom.publisher",
+                "value_groups": "",
+                "groups_collapsed": true,
                 "visible_count": 8
               },
               "blocks": {}
@@ -394,6 +79,8 @@
               "name": "Storefront Filter",
               "settings": {
                 "param_name": "filter.p.m.custom.author",
+                "value_groups": "",
+                "groups_collapsed": true,
                 "visible_count": 8
               },
               "blocks": {}
@@ -402,16 +89,162 @@
           "block_order": [
             "storefront_filter_author"
           ]
+        },
+        "collection_filter_box_v2_6gCKy9": {
+          "type": "_collection-filter-box-v2",
+          "name": "Collection Filter Box",
+          "settings": {
+            "collapsible": true,
+            "collapsed": false,
+            "title": "Subcategores",
+            "nested": false
+          },
+          "blocks": {
+            "collection_filter_WtWBnM": {
+              "type": "_collection-filter",
+              "name": "Collection Filter",
+              "settings": {
+                "tag": "Banned Books",
+                "title": "Banned Books",
+                "filter_type": "filter.p.m.custom.genre=",
+                "children_collapsed": false
+              },
+              "blocks": {}
+            },
+            "collection_filter_FRJERY": {
+              "type": "_collection-filter",
+              "name": "Collection Filter",
+              "settings": {
+                "tag": "Classics/General Fiction",
+                "title": "Classics/General Fiction",
+                "filter_type": "filter.p.m.custom.genre=",
+                "children_collapsed": false
+              },
+              "blocks": {
+                "collection_filter_JHVRnP": {
+                  "type": "_collection-filter",
+                  "name": "Collection Filter",
+                  "settings": {
+                    "tag": "Arcturus Classics",
+                    "title": "Arcturus Classics",
+                    "filter_type": "filter.p.tag=",
+                    "children_collapsed": true
+                  },
+                  "blocks": {}
+                },
+                "collection_filter_a6EjDW": {
+                  "type": "_collection-filter",
+                  "name": "Collection Filter",
+                  "settings": {
+                    "tag": "Flame Tree Publishing",
+                    "title": "Flame Tree Publishing",
+                    "filter_type": "filter.p.tag=",
+                    "children_collapsed": true
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "collection_filter_JHVRnP",
+                "collection_filter_a6EjDW"
+              ]
+            },
+            "collection_filter_fn9mTa": {
+              "type": "_collection-filter",
+              "name": "Collection Filter",
+              "settings": {
+                "tag": "Drama/Poetry",
+                "title": "Drama/Poetry",
+                "filter_type": "filter.p.m.custom.genre=",
+                "children_collapsed": false
+              },
+              "blocks": {}
+            },
+            "collection_filter_Xh6zPU": {
+              "type": "_collection-filter",
+              "name": "Collection Filter",
+              "settings": {
+                "tag": "Horror",
+                "title": "Horror",
+                "filter_type": "filter.p.m.custom.genre=",
+                "children_collapsed": false
+              },
+              "blocks": {}
+            },
+            "collection_filter_PRW4cr": {
+              "type": "_collection-filter",
+              "name": "Collection Filter",
+              "settings": {
+                "tag": "Mystery",
+                "title": "Mystery",
+                "filter_type": "filter.p.m.custom.genre=",
+                "children_collapsed": false
+              },
+              "blocks": {}
+            },
+            "collection_filter_GgJfeJ": {
+              "type": "_collection-filter",
+              "name": "Collection Filter",
+              "settings": {
+                "tag": "Romance/Erotica",
+                "title": "Romance/Erotica",
+                "filter_type": "filter.p.m.custom.genre=",
+                "children_collapsed": false
+              },
+              "blocks": {}
+            },
+            "collection_filter_LKjRnm": {
+              "type": "_collection-filter",
+              "name": "Collection Filter",
+              "settings": {
+                "tag": "Science Fiction/Fantasy",
+                "title": "Science Fiction/Fantasy",
+                "filter_type": "filter.p.m.custom.genre=",
+                "children_collapsed": false
+              },
+              "blocks": {}
+            },
+            "collection_filter_CzKtU6": {
+              "type": "_collection-filter",
+              "name": "Collection Filter",
+              "settings": {
+                "tag": "Short Stories",
+                "title": "Short Stories",
+                "filter_type": "filter.p.m.custom.genre=",
+                "children_collapsed": false
+              },
+              "blocks": {}
+            },
+            "collection_filter_7kgBjV": {
+              "type": "_collection-filter",
+              "name": "Collection Filter",
+              "settings": {
+                "tag": "Essays/Literary Criticism",
+                "title": "Essays/Literary Criticism",
+                "filter_type": "filter.p.m.custom.genre=",
+                "children_collapsed": false
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "collection_filter_WtWBnM",
+            "collection_filter_FRJERY",
+            "collection_filter_fn9mTa",
+            "collection_filter_Xh6zPU",
+            "collection_filter_PRW4cr",
+            "collection_filter_GgJfeJ",
+            "collection_filter_LKjRnm",
+            "collection_filter_CzKtU6",
+            "collection_filter_7kgBjV"
+          ]
         }
       },
       "block_order": [
-        "collection_filter_box_v2_nz8K4p",
-        "collection_filter_box_v2_8paAqE",
-        "collection_filter_box_v2_YdNKP9",
-        "collection_filter_box_v2_YMiUtx",
         "collection_filter_box_v2_sd_price",
         "collection_filter_box_v2_sd_publisher",
-        "collection_filter_box_v2_sd_author"
+        "collection_filter_box_v2_sd_author",
+        "collection_filter_box_v2_6gCKy9"
       ],
       "settings": {
         "title": "Lorum Ipsum",
