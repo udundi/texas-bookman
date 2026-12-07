@@ -11,40 +11,38 @@
   - class {String} optional extra classes on the wrapper
   - variant {String} "desktop" (strip above the header) or "mobile" (full-width row)
 {%- endcomment -%}
-{%- if localization.available_countries.size > 1 -%}
-  <div class="catalog-toggle-form" id="{{ form_id }}">
-    <div class="catalog-toggle catalog-toggle--{{ variant | default: 'desktop' }} {{ class }}" role="group" aria-label="Catalog">
+<div class="catalog-toggle-form" id="{{ form_id }}">
+  <div class="catalog-toggle catalog-toggle--{{ variant | default: 'desktop' }} {{ class }}" role="group" aria-label="Catalog">
+    {%- liquid
+      assign us_first = localization.available_countries | where: 'iso_code', 'US'
+      assign others = localization.available_countries | reject: 'iso_code', 'US'
+      assign ordered = us_first | concat: others
+    -%}
+    {%- for country in ordered -%}
       {%- liquid
-        assign us_first = localization.available_countries | where: 'iso_code', 'US'
-        assign others = localization.available_countries | reject: 'iso_code', 'US'
-        assign ordered = us_first | concat: others
+        assign label = country.name
+        if country.iso_code == 'US'
+          assign label = 'United States'
+        elsif country.iso_code == 'GB'
+          assign label = 'United Kingdom'
+        endif
+        assign current = false
+        if country.iso_code == localization.country.iso_code
+          assign current = true
+        endif
       -%}
-      {%- for country in ordered -%}
-        {%- liquid
-          assign label = country.name
-          if country.iso_code == 'US'
-            assign label = 'United States'
-          elsif country.iso_code == 'GB'
-            assign label = 'United Kingdom'
-          endif
-          assign current = false
-          if country.iso_code == localization.country.iso_code
-            assign current = true
-          endif
-        -%}
-        <a
-          href="{{ request.path }}?country={{ country.iso_code }}"
-          class="catalog-toggle__option{% if current %} is-active{% endif %}"
-          {% if current %}
-            aria-current="true"
-          {% endif %}
-        >
-          {{- label -}}
-        </a>
-      {%- endfor -%}
-    </div>
+      <a
+        href="{{ request.path }}?country={{ country.iso_code }}"
+        class="catalog-toggle__option{% if current %} is-active{% endif %}"
+        {% if current %}
+          aria-current="true"
+        {% endif %}
+      >
+        {{- label -}}
+      </a>
+    {%- endfor -%}
   </div>
-{%- endif -%}
+</div>
 
 {% stylesheet %}
   .catalog-toggle-form {
