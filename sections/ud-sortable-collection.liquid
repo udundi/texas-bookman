@@ -553,7 +553,11 @@
                   {% endfor %}
                 {% endif %}
                 {% assign is_sale_badge = false %}
-                {% if is_flash_sale or product.tags contains 'SALE' or product.tags contains 'Sale' or product.tags contains 'sale' %}
+                {% if is_flash_sale
+                  or product.tags contains 'SALE'
+                  or product.tags contains 'Sale'
+                  or product.tags contains 'sale'
+                %}
                   {% assign is_sale_badge = true %}
                 {% endif %}
                 {% assign product_link = product.url | within: collection | default: '/' %}
@@ -672,7 +676,10 @@
                         <div class="tw-flex tw-gap-x-4 tw-gap-y-1 tw-pb-2 tw-items-center tw-flex-wrap tw-w-full tw-justify-between">
                           <div class="tw-flex tw-w-full tw-flex-row tw-gap-2 tw-items-start tw-justify-between">
                             <a class="tw-w-full tw-h-fit tw-max-w-96" href="{{ product_link }}">
-                              <h3 v-pre class="tw-font-semibold tw-text-14 tw-text-brand-primary tw-w-full tw-leading-tight tw-h-fit tw-m-0">
+                              <h3
+                                v-pre
+                                class="tw-font-semibold tw-text-14 tw-text-brand-primary tw-w-full tw-leading-tight tw-h-fit tw-m-0"
+                              >
                                 {{ product.title | default: 'Product title' }}
                               </h3>
                             </a>
@@ -681,7 +688,10 @@
                             and customer
                             and customer.tags contains 'Staff'
                           %}
-                            <p v-pre class="tw-font-semibold tw-text-14 tw-text-brand-greyer/50 tw-w-full tw-leading-tight tw-h-fit tw-m-0">
+                            <p
+                              v-pre
+                              class="tw-font-semibold tw-text-14 tw-text-brand-greyer/50 tw-w-full tw-leading-tight tw-h-fit tw-m-0"
+                            >
                               TB Code:
                               <span class="tw-font-normal">
                                 {{- product.metafields.custom.tb_code -}}
@@ -689,7 +699,10 @@
                             </p>
                           {% endif %}
                           {% if isbn != blank %}
-                            <p v-pre class="tw-font-semibold tw-text-14 tw-text-brand-greyer/50 tw-w-full tw-leading-tight tw-h-fit tw-m-0">
+                            <p
+                              v-pre
+                              class="tw-font-semibold tw-text-14 tw-text-brand-greyer/50 tw-w-full tw-leading-tight tw-h-fit tw-m-0"
+                            >
                               ISBN:
                               <span class="tw-font-normal">
                                 {{- isbn -}}
@@ -748,15 +761,17 @@
                             Out of Stock
                           </button>
                         {% elsif section.settings.button_type == 'quick-add' %}
-                          {% if cases_available > 0 %}
-                            <select
-                              aria-label="Pack size"
-                              @change="setPack({{ single_variant.id }}, $event.target.value)"
-                              class="tw-w-full tw-mt-auto tw-mb-2 tw-py-1 tw-px-1 tw-border tw-border-brand-grey tw-rounded tw-text-12 tw-font-semibold"
-                            >
-                              {{ pack_select_options }}
-                            </select>
-                          {% endif %}
+                          {% comment %}
+                            {% if cases_available > 0 %}
+                              <select
+                                aria-label="Pack size"
+                                @change="setPack({{ single_variant.id }}, $event.target.value)"
+                                class="tw-w-full tw-mt-auto tw-mb-2 tw-py-1 tw-px-1 tw-border tw-border-brand-grey tw-rounded tw-text-12 tw-font-semibold"
+                              >
+                                {{ pack_select_options }}
+                              </select>
+                            {% endif %}
+                          {% endcomment %}
                           <div class="tw-flex tw-gap-2 tw-w-full tw-mt-auto">
                             <div class="tw-flex tw-items-center tw-gap-2 tw-w-full">
                               <span class="tw-whitespace-nowrap">QTY{{ qty_hint }}:</span>
@@ -806,7 +821,9 @@
                   class="product-grid-list"
                   :style="{ display: viewMode === 'list' ? 'block' : 'none' }"
                 >
-                  <!-- Inlined ud-quickadd-list-item: mobile places image top-left beside title/author/ISBN/TB Code/QTY with description/prices/CTA full-width below -->
+                  <!--
+                    Inlined ud-quickadd-list-item: mobile places image top-left beside title/author/ISBN/TB Code/QTY with description/prices/CTA full-width below
+                  -->
                   <div class="tw-grid tw-grid-cols-[5.5rem_1fr] md:tw-grid-cols-[7.5rem_1fr] tw-items-start tw-border tw-mb-[-1px] tw-border-brand-grey tw-p-4 tw-gap-x-3 md:tw-gap-x-4 tw-gap-y-2 md:tw-gap-y-1 tw-w-full">
                     <a
                       href="{% if product.metafields.custom.alt_gallery_link != blank %}{{ product.metafields.custom.alt_gallery_link.value.url }}{% else %}{{ product_link }}{% endif %}"
@@ -840,11 +857,16 @@
                         {% endif %}
                       </div>
                     </a>
-                    <!-- Top-right info block (Title, Author; desktop prices right-aligned; mobile ISBN/TB Code/QTY here) -->
+                    <!--
+                      Top-right info block (Title, Author; desktop prices right-aligned; mobile ISBN/TB Code/QTY here)
+                    -->
                     <div class="tw-col-start-2 tw-row-start-1 tw-min-w-0 tw-flex tw-flex-col tw-gap-1">
                       <div class="tw-flex tw-w-full tw-flex-row tw-justify-between tw-items-start tw-gap-x-3 tw-gap-y-0.5">
                         <a href="{{ product_link }}" class="tw-min-w-0 tw-flex-1">
-                          <h3 v-pre class="tw-font-semibold tw-text-brand-primary tw-text-14 tw-leading-tight tw-m-0 md:tw-truncate">
+                          <h3
+                            v-pre
+                            class="tw-font-semibold tw-text-brand-primary tw-text-14 tw-leading-tight tw-m-0 md:tw-truncate"
+                          >
                             {{ product.title | default: 'Product title' }}
                           </h3>
                         </a>
@@ -893,7 +915,9 @@
                             and customer
                             and customer.tags contains 'Staff'
                           %}
-                            <div v-pre><span class="tw-font-semibold">TB CODE:</span> {{ product.metafields.custom.tb_code }}</div>
+                            <div v-pre>
+                              <span class="tw-font-semibold">TB CODE:</span> {{ product.metafields.custom.tb_code }}
+                            </div>
                           {% endif %}
                         </div>
                         <div class="tw-flex tw-flex-wrap tw-items-center tw-gap-x-2 tw-gap-y-0.5">
@@ -903,10 +927,15 @@
                       </div>
                     </div>
                     <!-- Description (full-width under image on mobile; right column on desktop) -->
-                    <div v-pre class="tw-col-span-2 md:tw-col-span-1 md:tw-col-start-2 tw-text-14 tw-line-clamp-3 tw-text-gray-500">
+                    <div
+                      v-pre
+                      class="tw-col-span-2 md:tw-col-span-1 md:tw-col-start-2 tw-text-14 tw-line-clamp-3 tw-text-gray-500"
+                    >
                       {{ product.description | strip_html | default: 'No description available.' }}
                     </div>
-                    <!-- Prices (mobile) + Desktop meta + Quick Add / Sign in (full-width on mobile; right column on desktop) -->
+                    <!--
+                      Prices (mobile) + Desktop meta + Quick Add / Sign in (full-width on mobile; right column on desktop)
+                    -->
                     <div class="tw-col-span-2 md:tw-col-span-1 md:tw-col-start-2 tw-flex tw-flex-col tw-gap-2">
                       <!-- Mobile-only Price row below description -->
                       <div class="md:tw-hidden tw-flex tw-flex-wrap tw-items-baseline tw-gap-x-4 tw-gap-y-0.5 tw-text-14">
@@ -980,15 +1009,17 @@
                               </button>
                             {% elsif section.settings.button_type == 'quick-add' %}
                               <div class="tw-flex max-md:tw-flex-wrap tw-items-center tw-gap-2 tw-h-full">
-                                {% if cases_available > 0 %}
-                                  <select
-                                    aria-label="Pack size"
-                                    @change="setPack({{ single_variant.id }}, $event.target.value)"
-                                    class="tw-py-1 tw-px-2 tw-border tw-border-brand-grey tw-rounded tw-text-14 tw-font-semibold max-md:tw-w-full"
-                                  >
-                                    {{ pack_select_options }}
-                                  </select>
-                                {% endif %}
+                                {% comment %}
+                                  {% if cases_available > 0 %}
+                                    <select
+                                      aria-label="Pack size"
+                                      @change="setPack({{ single_variant.id }}, $event.target.value)"
+                                      class="tw-py-1 tw-px-2 tw-border tw-border-brand-grey tw-rounded tw-text-14 tw-font-semibold max-md:tw-w-full"
+                                    >
+                                      {{ pack_select_options }}
+                                    </select>
+                                  {% endif %}
+                                {% endcomment %}
                                 <div class="tw-flex tw-items-center tw-gap-2">
                                   <label class="tw-text-14 tw-font-semibold tw-whitespace-nowrap"
                                     >QTY{{ qty_hint }}:</label

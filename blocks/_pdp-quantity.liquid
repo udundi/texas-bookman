@@ -120,6 +120,7 @@
           :min="minQty"
           :step="qtyStep"
           :max="qtyMax === Infinity ? null : qtyMax"
+          @click="$event.target.select()"
           @keydown="if (event.key.length === 1 && !/[0-9]/.test(event.key) && !event.ctrlKey && !event.metaKey) { event.preventDefault(); }"
           @input="if (quantity !== '' && Number(quantity) > qtyMax) { quantity = qtyMax; }"
           @change="quantity = validQuantity(quantity, minQty, qtyStep, qtyMax)"
