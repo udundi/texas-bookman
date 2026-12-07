@@ -102,6 +102,9 @@
                 </div>
                 <div class="tw-font-semibold">[[ recentlyAddedItem.price / 100 | currency ]]</div>
                 <div v-if="recentCaseLabel" class="tw-font-semibold tw-text-brand-sale">[[ recentCaseLabel ]]</div>
+                <div v-for="item in otherAddedItems" :key="item.key" class="tw-font-normal">
+                  Also added: [[ item.quantity ]] &times; [[ item.variant_title || item.title ]]
+                </div>
               </div>
             </div>
           </div>
@@ -174,6 +177,7 @@
         errorMessage: '',
         testVariant: '',
         recentlyAddedItem: null,
+        otherAddedItems: [],
         recentCaseLabel: '',
         fading: false,
         fadingTimeout: null,
@@ -187,7 +191,7 @@
       {% endunless %}
 
       //Track recently added item
-      this.bus.$on("cartItemAdded", (item) => {
+      this.bus.$on("cartItemAdded", (item, otherItems = []) => {
         clearTimeout(this.fadingTimeout);
         clearTimeout(this.hideCartTimeout);
         this.failed = false;
@@ -195,6 +199,7 @@
         this.errorMessage = '';
         this.fading = false;
         this.recentlyAddedItem = item;
+        this.otherAddedItems = otherItems;
         this.recentCaseLabel = '';
         this.loadCaseLabel(item);
         this.showCartSidebar = true;

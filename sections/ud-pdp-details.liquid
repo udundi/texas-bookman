@@ -271,6 +271,7 @@
         currentVariantId: '{{ single_variant.id }}',
         singleVariantId: '{{ single_variant.id }}',
         caseVariantId: '{{ case_variant.id }}',
+        caseVariantAvailable: {{ case_variant.available | default: false }},
         casesAvailable: {{ cases_available }},
         caseSize: {{ case_size }},
         stockMax: {{ stock_max }},
@@ -411,8 +412,32 @@
           mainItem.properties = mainItemProperties;
         }
         let items = [mainItem];
-        items.reverse();
-        // Filter out any invalid items
+        if (
+          String(variantIdToAdd) === this.singleVariantId &&
+          this.caseVariantId && this.caseVariantAvailable && this.caseSize > 1 &&
+          finalQuantity >= this.caseSize
+        ) {
+          const caseQuantity = Math.floor(finalQuantity / this.caseSize);
+          const singleQuantity = finalQuantity % this.caseSize;
+          const acceptsQuantity = (quantity, rule) => (
+            quantity === 0 ||
+            (quantity >= rule.min && quantity % rule.step === 0 && (rule.max === null || quantity <= rule.max))
+          );
+          if (
+            !acceptsQuantity(caseQuantity, this.quantityRules[this.caseVariantId]) ||
+            !acceptsQuantity(singleQuantity, this.quantityRules[this.singleVariantId])
+          ) {
+            this.bus.$emit('cartFailedToAdd', {
+              description: 'This quantity cannot be split into cases and singles due to quantity requirements. Please choose another quantity.',
+            });
+            this.addingToCart = false;
+            return;
+          }
+          items = [{ id: Number(this.caseVariantId), quantity: caseQuantity, properties: mainItemProperties }];
+          if (singleQuantity > 0) {
+            items.push({ id: Number(this.singleVariantId), quantity: singleQuantity, properties: mainItemProperties });
+          }
+        }
         items = items.filter(item => item && item.id && !isNaN(item.id) && item.quantity > 0);
 
         console.log('Adding to cart:', JSON.stringify(items, null, 2));
@@ -433,10 +458,11 @@
             quantity: item.quantity,
             variant_title: item.variant_title
           })));
-          const recentItem = data.items?.[0];
+          const recentItem = data.items?.find(item => String(item.variant_id) === this.caseVariantId) || data.items?.[0];
+          const otherItems = data.items?.filter(item => item !== recentItem) || [];
           this.bus.$emit('refreshCart');
           if (recentItem) {
-            this.bus.$emit('cartItemAdded', recentItem);
+            this.bus.$emit('cartItemAdded', recentItem, otherItems);
           }
           this.addingToCart = false;
           this.$forceUpdate();

@@ -5,13 +5,19 @@
   https://shopify.dev/docs/storefronts/themes/architecture/templates/404
 {% endcomment %}
 
+{% unless request.design_mode %}
+  <script>
+    window.location.replace({{ routes.root_url | json }});
+  </script>
+{% endunless %}
+
 <h1>{{ '404.title' | t }}</h1>
 
 <p>
   {{ '404.not_found' | t }}
 </p>
 
-<a href="{{ routes.all_products_collection_url }}">
+<a href="{{ routes.root_url }}">
   {{ '404.back_to_shopping' | t }}
 </a>
 

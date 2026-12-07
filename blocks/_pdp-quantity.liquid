@@ -50,7 +50,7 @@
         endif
       endif
     -%}
-    {% if show_pack_size %}
+    {% comment %} {% if show_pack_size %}
       <fieldset class="tw-flex tw-flex-col tw-gap-1 tw-pb-2">
         <legend class="tw-font-montserrat tw-text-16 tw-font-semibold tw-text-offblack tw-pb-1">Pack Size</legend>
         <div class="tw-flex tw-flex-wrap tw-gap-2">
@@ -74,7 +74,7 @@
           </button>
         </div>
       </fieldset>
-    {% endif %}
+    {% endif %} {% endcomment %}
     <label class="tw-font-montserrat tw-text-16 tw-font-semibold tw-text-offblack">
       <span v-if="buyingCase">CASES</span><span v-else>QTY</span>
       <span v-if="soldOut" class="tw-font-normal tw-text-brand-sale">(Out of stock)</span>

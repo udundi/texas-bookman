@@ -3,7 +3,7 @@
     {% if block.settings.visibility contains 'mobile' %}
       tw-contents
       md:tw-hidden
-    {% elsif block.settings.visibility contains "desktop" %}
+    {% elsif block.settings.visibility contains 'desktop' %}
       tw-hidden
       md:tw-contents
     {% else %}
@@ -55,7 +55,6 @@
     {% if case_size > 1 %}
       <div>
         <span class="tw-font-semibold">Case QTY:</span> {{ case_size }}
-        {% if product.type contains 'Book' %}books{% else %}items{% endif %}
         {% unless stock_state == 'backorder' %}
           | <span class="tw-font-semibold">Cases Available:</span> {{ cases_available }}
         {% endunless %}
