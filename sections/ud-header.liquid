@@ -10,6 +10,8 @@
       name="q"
       v-model="search"
       class="searchInput tw-h-full tw-w-full tw-border tw-border-brand-grey focus:tw-border-brand-primary focus:tw-outline-none tw-pl-10 tw-p-2 tw-font-montserrat tw-text-16"
+      @focus="reopenSearch()"
+      @click="reopenSearch()"
       @input="startSearch()"
       placeholder="Search for anything..."
       autocomplete="off"
@@ -311,6 +313,10 @@
         if (!this.showSearch) return;
         if (event.target instanceof Element && event.target.closest('.ud-search-container')) return;
         this.showSearch = false;
+      },
+
+      reopenSearch() {
+        if (this.search) this.showSearch = true;
       },
 
       openSearch() {
